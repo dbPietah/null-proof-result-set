@@ -1,6 +1,22 @@
 # null-proof-result-set
 Work with java ResultSets without the weird null behavior.
 
+## Brief
+Provides null-safe alternatives for each `getXxx` method in `java.sql.ResultSet`. For example:
+
+```java
+
+void readResultSet(ResultSet rs) {
+    // Vanilla resultset:
+    rs.getBoolean("COLUMN_WITH_NULL_VALUE"); //results in false instead of null
+    
+    // null-proof-result-set with static accessors:
+    getBoolean("COLUMN_WITH_NULL_VALUE"); //results in null
+    requireBoolean("COLUMN_WITH_NULL_VALUE"); //throws an exception
+}
+
+```
+
 ## Technical details
 ### Templating
 Due to a lot of repetition, code will be generated.
